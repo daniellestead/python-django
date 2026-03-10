@@ -1,0 +1,40 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'meters/style.css' %}">
+
+<span class="badge badge-success">Success count: {{ results.success }}</span>
+<span class="badge badge-warning">Duplicate count: {{ results.duplicate }}</span>
+<span class="badge badge-error">Error count: {{ results.error }}</span>
+
+<button type="submit"><a href="{% url 'meters:meters' %}">Return</a></button>
+
+<h3>Rows in uploaded file</h3>
+
+{% if results.readings %}
+<table>
+    <thead>
+        <tr>
+            <th>Reading datetime</th>
+            <th>Register ID</th>
+            <th>Reading</th>
+            <th>Validation status</th>
+            <th>Reading type</th>
+            <th>Filename</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reading in results.readings %}
+        <tr>
+            <td>{{ reading.reading_datetime }}</td>
+            <td>{{ reading.register_id }}</td>
+            <td>{{ reading.reading }}</td>
+            <td>{{ reading.validation_status }}</td>
+            <td>{{ reading.reading_type }}</td>
+            <td>{{ reading.filename }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No readings found</p>
+{% endif %}

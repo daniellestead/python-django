@@ -1,0 +1,37 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'meters/style.css' %}">
+
+<h1>Meter readings</h1>
+
+<h2>Meter serial number: {{ readings.0.serial_number }}</h2>
+<h2>MPAN: {{ readings.0.mpan }}</h2>
+
+{% if readings %}
+<table>
+    <thead>
+        <tr>
+            <th>Reading datetime</th>
+            <th>Register ID</th>
+            <th>Reading</th>
+            <th>Validation status</th>
+            <th>Reading type</th>
+            <th>Filename</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reading in readings %}
+        <tr>
+            <td>{{ reading.reading_datetime }}</td>
+            <td>{{ reading.register_id }}</td>
+            <td>{{ reading.reading }}</td>
+            <td>{{ reading.validation_status }}</td>
+            <td>{{ reading.reading_type }}</td>
+            <td>{{ reading.filename }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No readings found</p>
+{% endif %}

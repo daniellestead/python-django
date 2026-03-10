@@ -1,0 +1,43 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'meters/style.css' %}">
+
+<h1>Meters</h1>
+
+<button type="submit">
+    <a href="{% url 'meters:upload_form' %}">Upload</a>
+</button>
+
+<form method="get">
+    <input type="text" name="filter" placeholder="Search by meter serial number or MPAN" value="{{ filter }}" />
+    <button type="submit">Search</button>
+
+    {% if filter %}
+    <button type="submit"><a href="{% url 'meters:meters' %}">Clear</a></button>
+    {% endif %}
+</form>
+
+{% if meters %}
+<table>
+    <thead>
+        <tr>
+            <th>Meter serial</th>
+            <th>MPAN</th>
+            <th>Registers</th>
+            <th>Created at</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for meter in meters %}
+        <tr>
+            <td><a href="{% url 'meters:readings' meter %}">{{ meter }}</a></td>
+            <td>{{ meter.mpan }}</td>
+            <td>{{ meter.registers }}</td>
+            <td>{{ meter.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No meters found</p>
+{% endif %}

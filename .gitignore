@@ -1,0 +1,11 @@
+# OS
+.DS_Store
+
+# Editors
+.idea
+.vscode
+.venv
+
+# Python
+**/__pycache__/
+*.py[cod]
